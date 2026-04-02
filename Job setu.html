@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Setu - Connecting Talent to Jobs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+
+<!-- Header -->
+<header class="bg-white shadow p-4 flex justify-between items-center">
+  <div class="flex items-center gap-3">
+    <img src="logo.png" class="h-12">
+    <div>
+      <h1 class="text-xl font-bold text-blue-700">Job Setu</h1>
+      <p class="text-sm text-gray-500">Connecting Talent to Jobs</p>
+    </div>
+  </div>
+  <a href="#apply" class="bg-orange-500 text-white px-4 py-2 rounded">Apply Now</a>
+</header>
+
+<!-- Hero -->
+<section class="text-center py-16 bg-blue-100">
+  <h2 class="text-3xl font-bold">Find Your Dream Job</h2>
+  <p class="mt-2">Hospitality | Electrician | Retail | IT | Manufacturing</p>
+</section>
+
+<!-- Services -->
+<section class="p-8 text-center">
+  <h2 class="text-2xl font-bold mb-6">Our Services</h2>
+  <div class="grid md:grid-cols-4 gap-4">
+    <div class="bg-white p-4 rounded shadow">Placement Support</div>
+    <div class="bg-white p-4 rounded shadow">Skill Training</div>
+    <div class="bg-white p-4 rounded shadow">Interview Scheduling</div>
+    <div class="bg-white p-4 rounded shadow">Employer Hiring</div>
+  </div>
+</section>
+
+<!-- Job Listings -->
+<section class="p-8 bg-gray-100">
+  <h2 class="text-2xl font-bold text-center mb-6">Latest Jobs</h2>
+  <div id="jobs" class="grid md:grid-cols-3 gap-4"></div>
+</section>
+
+<!-- Application Form -->
+<section id="apply" class="p-8">
+  <h2 class="text-2xl font-bold text-center mb-6">Apply for Job</h2>
+  <form class="max-w-lg mx-auto bg-white p-6 rounded shadow" onsubmit="submitForm(event)">
+    <input class="w-full p-2 border mb-3" placeholder="Full Name" required>
+    <input class="w-full p-2 border mb-3" placeholder="Phone Number" required>
+    <input class="w-full p-2 border mb-3" placeholder="Email">
+    <select class="w-full p-2 border mb-3">
+      <option>Hospitality</option>
+      <option>Electrician</option>
+      <option>Retail</option>
+    </select>
+    <button class="bg-blue-700 text-white px-4 py-2 rounded w-full">Submit</button>
+  </form>
+</section>
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/919831665052" target="_blank" class="fixed bottom-5 right-5 bg-green-500 text-white px-4 py-2 rounded-full shadow-lg">WhatsApp</a>
+
+<!-- Footer -->
+<footer class="bg-blue-700 text-white text-center p-4 mt-8">
+  © 2026 Job Setu | Contact: +91-9831665052
+</footer>
+
+<script>
+// Job Data
+const jobList = [
+  {title: "Hotel Staff", location: "Mumbai", salary: "12000 + Food + Stay"},
+  {title: "Electrician", location: "Gujarat", salary: "15000"},
+  {title: "Retail Associate", location: "Kolkata", salary: "10000"}
+];
+
+const jobContainer = document.getElementById("jobs");
+jobList.forEach(job => {
+  const div = document.createElement("div");
+  div.className = "bg-white p-4 rounded shadow";
+  div.innerHTML = `<h3 class='font-bold'>${job.title}</h3>
+                   <p>${job.location}</p>
+                   <p>${job.salary}</p>`;
+  jobContainer.appendChild(div);
+});
+
+// Form Submit
+function submitForm(e){
+  e.preventDefault();
+  alert("Application Submitted Successfully!");
+}
+</script>
+
+</body>
+</html>
